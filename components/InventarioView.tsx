@@ -18,7 +18,7 @@ type StatusEquip = Equipamento['status'];
 
 const STATUS_LABELS: Record<StatusEquip, string> = {
   ATIVO:       'Ativo',
-  INATIVO:     'Inativo',
+  INATIVO:     'Disponível',
   MANUTENCAO:  'Manutenção',
   DESCARTADO:  'Descartado',
 };
