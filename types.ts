@@ -83,7 +83,24 @@ export interface ITicketStats {
   resolved: number;
 }
 
-export type ViewState = 'DASHBOARD' | 'CREATE_TICKET' | 'TICKET_DETAIL' | 'MY_TICKETS' | 'ALL_TICKETS' | 'USERS' | 'EDIT_TICKET' | 'NOTIFICATIONS' | 'AGENDA' | 'KNOWLEDGE_BASE' | 'KIOSK' | 'RECURRING' | 'ESCALATION' | 'AUDIT_LOG' | 'ORCAMENTOS';
+export type ViewState = 'DASHBOARD' | 'CREATE_TICKET' | 'TICKET_DETAIL' | 'MY_TICKETS' | 'ALL_TICKETS' | 'USERS' | 'EDIT_TICKET' | 'NOTIFICATIONS' | 'AGENDA' | 'KNOWLEDGE_BASE' | 'KIOSK' | 'RECURRING' | 'ESCALATION' | 'AUDIT_LOG' | 'ORCAMENTOS' | 'INVENTARIO';
+
+export interface Equipamento {
+  id: string;
+  nome: string;
+  categoria: 'CELULAR' | 'NOTEBOOK' | 'OUTRO';
+  marca?: string;
+  modelo?: string;
+  numero_serie?: string;
+  patrimonio?: string;
+  status: 'ATIVO' | 'INATIVO' | 'MANUTENCAO' | 'DESCARTADO';
+  responsavel_nome?: string;
+  setor?: string;
+  data_aquisicao?: string;
+  observacao?: string;
+  created_at?: string;
+  updated_at?: string;
+}
 
 export interface OrcamentoRequest {
   id: string;

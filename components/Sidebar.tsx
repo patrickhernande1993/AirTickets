@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import {
   LayoutDashboard, Users, Ticket as TicketIcon, List, Bell,
   X, LogOut, CalendarDays, BookOpen, Monitor, Repeat,
-  AlertTriangle, ChevronLeft, ChevronRight, Menu, Shield, Plus
+  AlertTriangle, ChevronLeft, ChevronRight, Menu, Shield, Plus, Package
 } from 'lucide-react';
 import { ViewState, User } from '../types';
 import { Logo } from './Logo';
@@ -34,6 +34,7 @@ const ALL_NAV_ITEMS: NavItem[] = [
   { id: 'RECURRING',      label: 'Recorrentes',          icon: Repeat,        adminOnly: true },
   { id: 'ESCALATION',     label: 'Escalonamento',        icon: AlertTriangle, adminOnly: true },
   { id: 'AUDIT_LOG',      label: 'Auditoria',            icon: Shield,        adminOnly: true },
+  { id: 'INVENTARIO',    label: 'Inventário',           icon: Package,       adminOnly: true },
   { id: 'USERS',          label: 'Usuários',             icon: Users,         adminOnly: true, dividerBefore: true },
   { id: 'KIOSK',          label: 'Modo Quiosque',        icon: Monitor,       adminOnly: true },
 ];

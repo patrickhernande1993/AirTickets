@@ -22,6 +22,8 @@ import { Sidebar } from './components/Sidebar';
 import { RecurringTickets, checkAndRunRecurringTickets } from './components/RecurringTickets';
 import { EscalationRules, checkEscalationRules } from './components/EscalationRules';
 import { AuditLogView } from './components/AuditLogView';
+import { OrcamentosView } from './components/OrcamentosView';
+import { InventarioView } from './components/InventarioView';
 
 const App: React.FC = () => {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -652,6 +654,12 @@ const App: React.FC = () => {
         return currentUser.role === 'ADMIN' ? <EscalationRules currentUser={currentUser} showToast={showToast} /> : <div>Acesso Negado</div>;
       case 'AUDIT_LOG':
         return currentUser.role === 'ADMIN' ? <AuditLogView onSelectTicket={handleSelectTicket} /> : <div>Acesso Negado</div>;
+      case 'ORCAMENTOS':
+        return <OrcamentosView currentUser={currentUser} showToast={showToast} />;
+      case 'INVENTARIO':
+        return currentUser.role === 'ADMIN'
+          ? <InventarioView currentUser={currentUser} showToast={showToast} />
+          : <div>Acesso Negado</div>;
       case 'MY_TICKETS':
       case 'ALL_TICKETS':
         return (
