@@ -120,25 +120,27 @@ export const InventarioView: React.FC<InventarioViewProps> = ({ currentUser, sho
     e.preventDefault();
     if (!form.nome.trim()) return;
     setSubmitting(true);
+    // Coluna date rejeita string vazia
+    const payload = { ...form, data_aquisicao: form.data_aquisicao || null };
     try {
       if (editing) {
         const { error } = await supabase
           .from('equipamentos')
-          .update({ ...form, updated_at: new Date().toISOString() })
+          .update({ ...payload, updated_at: new Date().toISOString() })
           .eq('id', editing.id);
         if (error) throw error;
         showToast('Equipamento atualizado');
       } else {
         const { error } = await supabase
           .from('equipamentos')
-          .insert([{ ...form }]);
+          .insert([payload]);
         if (error) throw error;
         showToast('Equipamento adicionado');
       }
       setShowModal(false);
       fetchItems();
     } catch (err: any) {
-      showToast('Erro ao salvar equipamento', 'error');
+      showToast(`Erro ao salvar equipamento: ${err.message}`, 'error');
     } finally {
       setSubmitting(false);
     }
